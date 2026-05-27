@@ -2,6 +2,7 @@
 
 import { useState, useMemo } from "react";
 import { calculateBMI, lbsToKg, ftInToCm } from "@/lib/bmi";
+import { useLanguage } from "@/contexts/LanguageContext";
 
 const BMI_SCALE = [
   { label: "Kurus / Underweight", labelEn: "Underweight", max: 18.5, color: "bg-blue-500" },
@@ -18,7 +19,7 @@ export default function BMICalculator() {
   const [lbs, setLbs] = useState(143);
   const [ft, setFt] = useState(5);
   const [inch, setInch] = useState(5);
-  const [lang, setLang] = useState<"bm" | "en">("bm");
+  const { lang } = useLanguage();
 
   const weightKg = unit === "metric" ? weight : lbsToKg(lbs);
   const heightCm = unit === "metric" ? height : ftInToCm(ft, inch);
@@ -71,14 +72,6 @@ export default function BMICalculator() {
             <h1 className="text-3xl font-black text-white drop-shadow-lg">{s.title}</h1>
             <p className="text-white/60 text-sm">{s.subtitle}</p>
             <div className="flex justify-center gap-2 mt-3">
-              <div className="flex items-center gap-1 bg-white/10 rounded-lg p-0.5">
-                {(["bm","en"] as const).map(l => (
-                  <button key={l} onClick={() => setLang(l)}
-                    className={`text-xs px-3 py-1.5 rounded-md font-semibold transition-colors ${lang === l ? "bg-yellow-500 text-black" : "text-white/60 hover:text-white"}`}>
-                    {l === "bm" ? "BM" : "EN"}
-                  </button>
-                ))}
-              </div>
               <div className="flex items-center gap-1 bg-white/10 rounded-lg p-0.5">
                 {(["metric","imperial"] as const).map(u => (
                   <button key={u} onClick={() => setUnit(u)}
